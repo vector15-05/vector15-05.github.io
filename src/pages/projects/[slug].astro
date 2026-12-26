@@ -1,0 +1,35 @@
+---
+import { getCollection, render } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import ProjectVisual from "../../components/ProjectVisual.astro";
+
+export async function getStaticPaths() {
+  const all = (await getCollection("projects")).sort((a, b) => a.data.order - b.data.order);
+  return all.map((project, i) => ({
+    params: { slug: project.id },
+    props: { project, next: all[(i + 1) % all.length] },
+  }));
+}
+
+const { project, next } = Astro.props;
+const { title, summary, stack, links } = project.data;
+const { Content } = await render(project);
+---
+
+<Base title={title} description={summary}>
+  <h1>{title}</h1>
+  <p class="summary">{summary}</p>
+  <p class="stack">{stack.join(" · ")}</p>
+  <p class="links">{links.map((l, i) => <a class:list={{ main: i === 0 }} href={l.url}>{l.label.toLowerCase()} ↗</a>)}</p>
+
+  <ProjectVisual id={project.id} />
+  <div class="prose"><Content /></div>
+
+  <p class="next"><a href="/projects/">← all projects</a><a href={`/projects/${next.id}/`}>next: {next.data.title} →</a></p>
+</Base>
+
+<style>
+  .summary { font-size: 17px; margin: 14px 0; }
+  .next { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; margin: 64px 0 0; }
+  .next a { padding-block: 10px; }
+</style>

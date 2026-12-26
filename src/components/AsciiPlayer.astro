@@ -1,0 +1,115 @@
+---
+// Draws a small greyscale pond scene and turns it into text the way Hibiki does:
+// 100 x 40 pixels, one byte each, mapped onto the character ramp from render/ascii.go.
+---
+
+<ascii-player>
+  <pre aria-hidden="true"></pre>
+  <button type="button">Pause</button>
+  <span class="sr">Animated text drawing of a torii gate, a moon and a koi.</span>
+</ascii-player>
+
+<script>
+  const RAMP = " .:-=+*#%@";
+  const W = 100, H = 40, FPS = 30;
+
+  class AsciiPlayer extends HTMLElement {
+    ctx!: CanvasRenderingContext2D;
+    pre!: HTMLPreElement;
+    button!: HTMLButtonElement;
+    frame = 60;
+    last = 0;
+    raf = 0;
+    visible = false;
+    paused = false;
+
+    connectedCallback() {
+      const canvas = document.createElement("canvas");
+      canvas.width = W;
+      canvas.height = H;
+      this.ctx = canvas.getContext("2d", { willReadFrequently: true })!;
+      this.pre = this.querySelector("pre")!;
+      this.button = this.querySelector("button")!;
+      this.paused = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      this.button.addEventListener("click", () => this.setPaused(!this.paused));
+      new IntersectionObserver(([entry]) => {
+        this.visible = entry.isIntersecting;
+        this.update();
+      }).observe(this);
+      this.setPaused(this.paused);
+      this.draw();
+    }
+
+    setPaused(paused: boolean) {
+      this.paused = paused;
+      this.button.textContent = paused ? "Play" : "Pause";
+      this.update();
+    }
+
+    update() {
+      cancelAnimationFrame(this.raf);
+      if (this.visible && !this.paused) this.raf = requestAnimationFrame(this.tick);
+    }
+
+    tick = (now: number) => {
+      if (now - this.last >= 1000 / FPS - 2) {
+        this.last = now;
+        this.frame++;
+        this.draw();
+      }
+      this.raf = requestAnimationFrame(this.tick);
+    };
+
+    draw() {
+      const c = this.ctx, t = this.frame / FPS;
+      const grey = (v: number) => `rgb(${v} ${v} ${v})`;
+      // Draw in 600 x 400 units; characters are taller than they are wide.
+      c.setTransform(W / 600, 0, 0, H / 400, 0, 0);
+      c.fillStyle = grey(0);
+      c.fillRect(0, 0, 600, 400);
+      c.fillStyle = grey(105);
+      c.beginPath(); c.arc(300, 150, 118, 0, 7); c.fill();
+      // Water, with slow bands of light
+      for (let y = 262; y < 400; y += 10) {
+        for (let x = 0; x < 600; x += 6) {
+          const near = Math.max(0, 1 - Math.abs(x - 300) / 210);
+          const wave = Math.sin(x / 34 + y / 9 + t * 1.6) + Math.sin(x / 71 - y / 15 - t);
+          c.fillStyle = grey(Math.max(0, 26 + wave * 24 + near * 44));
+          c.fillRect(x, y, 6, 10);
+        }
+      }
+      // Torii
+      c.fillStyle = grey(255);
+      c.beginPath(); c.moveTo(120, 42); c.quadraticCurveTo(300, 76, 480, 42); c.lineTo(468, 74); c.quadraticCurveTo(300, 100, 132, 74); c.fill();
+      c.fillRect(160, 118, 280, 18);
+      c.fillRect(196, 80, 24, 184);
+      c.fillRect(380, 80, 24, 184);
+      // Koi
+      const x = ((t * 62) % 780) - 90, y = 336 + Math.sin(t * 0.9) * 14, tail = Math.sin(t * 7) * 11;
+      c.fillStyle = grey(255);
+      c.beginPath(); c.ellipse(x, y, 48, 17, 0, 0, 7); c.fill();
+      c.beginPath(); c.moveTo(x - 40, y); c.lineTo(x - 84, y - 20 + tail); c.lineTo(x - 70, y + tail / 2); c.lineTo(x - 84, y + 20 + tail); c.fill();
+      // Falling petals
+      c.fillStyle = grey(200);
+      for (let i = 0; i < 9; i++) {
+        const py = (t * 34 + i * 67) % 300, px = (i * 83 + 640 - py * 0.6) % 600;
+        c.fillRect(px, py, 7, 10);
+      }
+
+      const { data } = c.getImageData(0, 0, W, H);
+      let out = "";
+      for (let row = 0; row < H; row++) {
+        for (let col = 0; col < W; col++) out += RAMP[Math.floor((data[(row * W + col) * 4] * (RAMP.length - 1)) / 255)];
+        out += "\n";
+      }
+      this.pre.textContent = out;
+    }
+  }
+  customElements.define("ascii-player", AsciiPlayer);
+</script>
+
+<style>
+  ascii-player { display: block; position: relative; container-type: inline-size; background: #0a0a0a; border: 1px solid var(--rule); overflow: clip; aspect-ratio: 3 / 2; }
+  pre { margin: 0; font: calc(100cqw / 60.500) / 1 "DejaVu Sans Mono", Menlo, Consolas, monospace; color: var(--ink); }
+  button { position: absolute; right: 12px; bottom: 12px; }
+</style>

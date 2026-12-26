@@ -1,0 +1,32 @@
+---
+import { Image } from "astro:assets";
+import AsciiPlayer from "./AsciiPlayer.astro";
+import DemoVideo from "./DemoVideo.astro";
+import ZelosFlow from "./ZelosFlow.astro";
+import tui from "../assets/shirabe-tui.png";
+const { id } = Astro.props as { id: string };
+const has = ["paperspeedrun", "shirabe", "zelos", "hibiki"].includes(id);
+---
+
+{has && (
+  <figure>
+    {id === "paperspeedrun" && (
+      <Fragment>
+        <div class="phone"><DemoVideo /></div>
+        <figcaption>Generated from <a href="https://arxiv.org/abs/1706.03762">Attention Is All You Need</a>, Vaswani et al., 2017</figcaption>
+      </Fragment>
+    )}
+    {id === "shirabe" && (
+      <Image src={tui} alt="Shirabe’s terminal interface: a watchlist with live prices on the left, and a chat panel listing example questions and commands" widths={[480, 800, 1200, 1564]} sizes="(max-width: 780px) 92vw, 720px" loading="eager" />
+    )}
+    {id === "zelos" && <ZelosFlow />}
+    {id === "hibiki" && <AsciiPlayer />}
+  </figure>
+)}
+
+<style>
+  figure { margin: 40px 0 0; }
+  figcaption { margin-top: 10px; font-size: 14px; color: var(--muted); }
+  img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); }
+  .phone { width: min(100%, 280px); }
+</style>

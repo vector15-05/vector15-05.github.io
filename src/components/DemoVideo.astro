@@ -1,0 +1,36 @@
+---
+import { getImage } from "astro:assets";
+import poster from "../assets/paperspeedrun-poster.png";
+const img = await getImage({ src: poster, width: 540, format: "webp" });
+---
+
+<demo-video>
+  <video src="/paperspeedrun.mp4" poster={img.src} width="540" height="960" muted loop playsinline preload="none" aria-label="Clip from a generated video: captions over gameplay, with the spoken word highlighted"></video>
+  <button type="button">Play</button>
+</demo-video>
+
+<script>
+  class DemoVideo extends HTMLElement {
+    connectedCallback() {
+      const video = this.querySelector("video")!;
+      const button = this.querySelector("button")!;
+      let paused = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let visible = false;
+      const update = () => {
+        button.textContent = paused ? "Play" : "Pause";
+        if (visible && !paused) video.play().catch(() => { paused = true; button.textContent = "Play"; });
+        else video.pause();
+      };
+      button.addEventListener("click", () => { paused = !paused; update(); });
+      new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; update(); }, { threshold: 0.35 }).observe(this);
+      update();
+    }
+  }
+  customElements.define("demo-video", DemoVideo);
+</script>
+
+<style>
+  demo-video { display: block; position: relative; }
+  video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; background: #111; }
+  button { position: absolute; right: 12px; bottom: 12px; }
+</style>

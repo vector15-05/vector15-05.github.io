@@ -1,0 +1,76 @@
+---
+// Page background: a field of fine wavy lines. Inside the outline of a torii gate
+// the same lines are shifted by half a wave, so the gate shows up as a break in the pattern.
+// The pillars stand either side of the text column. One drawing each for desktops, tablets and phones.
+
+const STEP = 7; // distance between lines
+const WAVE = 60; // half a wavelength
+
+function field(w: number, h: number) {
+  let d = "";
+  for (let y = -STEP; y < h + STEP; y += STEP) {
+    d += `M${-WAVE * 2} ${y}q${WAVE / 2} ${-STEP} ${WAVE} 0`;
+    for (let x = -WAVE; x < w + WAVE * 2; x += WAVE) d += `t${WAVE} 0`;
+  }
+  return d;
+}
+
+// half = distance from the centre to the inside of each pillar
+function gate(w: number, h: number, half: number, pillar: number, top: number, k: number) {
+  const c = w / 2, out = half + pillar, over = 150 * k, wide = out + over;
+  const cap = 62 * k, sag = 58 * k, beam = 34 * k, gap = 60 * k;
+  const y2 = top + sag + cap + gap;
+  return [
+    // top beam, curving up at both ends
+    `M${c - wide} ${top}Q${c} ${top + sag * 2} ${c + wide} ${top}L${c + wide - 26 * k} ${top + cap}Q${c} ${top + cap + sag * 1.7} ${c - wide + 26 * k} ${top + cap}Z`,
+    // second beam
+    `M${c - out - 70 * k} ${y2}H${c + out + 70 * k}V${y2 + beam}H${c - out - 70 * k}Z`,
+    // centre strut
+    `M${c - 20 * k} ${top + cap + sag * 0.8}h${40 * k}V${y2}h${-40 * k}Z`,
+    // pillars, leaning slightly inwards
+    `M${c - out + 14 * k} ${top + cap}H${c - half + 14 * k}L${c - half} ${h}H${c - out - 10 * k}Z`,
+    `M${c + half - 14 * k} ${top + cap}H${c + out - 14 * k}L${c + out + 10 * k} ${h}H${c + half}Z`,
+  ].join("");
+}
+
+const views = [
+  { id: "wide", w: 1600, h: 1000, clip: gate(1600, 1000, 440, 84, 96, 1) },
+  { id: "mid", w: 900, h: 1200, clip: gate(900, 1200, 362, 62, 90, 0.8) },
+  { id: "tall", w: 390, h: 844, clip: gate(390, 844, 128, 34, 84, 0.42) },
+];
+---
+
+<div class="torii" aria-hidden="true">
+  {views.map(({ id, w, h, clip }) => (
+    <svg class={id} viewBox={`0 0 ${w} ${h}`} preserveAspectRatio="xMidYMin slice" fill="none">
+      <defs>
+        <clipPath id={`gate-${id}`}><path d={clip} /></clipPath>
+        <path id={`lines-${id}`} d={field(w, h)} />
+      </defs>
+      <use href={`#lines-${id}`} class="air" />
+      <g clip-path={`url(#gate-${id})`}>
+        <path d={clip} class="mask" />
+        <use href={`#lines-${id}`} class="wood" x={WAVE} />
+      </g>
+    </svg>
+  ))}
+</div>
+
+<style>
+  .torii { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+  svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .air { stroke: #fff; stroke-opacity: .035; }
+  .mask { fill: var(--bg); }
+  .wood { stroke: var(--accent); stroke-opacity: .2; stroke-width: 1.500; }
+  .mid, .tall { display: none; }
+  @media (min-width: 721px) and (max-width: 1099px) {
+    .wide { display: none; }
+    .mid { display: block; }
+    .wood { stroke-opacity: .16; }
+  }
+  @media (max-width: 720px) {
+    .wide { display: none; }
+    .tall { display: block; }
+    .wood { stroke-opacity: .13; }
+  }
+</style>

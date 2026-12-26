@@ -1,0 +1,24 @@
+---
+const steps = [
+  { when: "room opens", store: "Postgres", what: "quiz and questions" },
+  { when: "game runs", store: "Redis", what: "questions, players, live scores" },
+  { when: "game ends", store: "Postgres", what: "final scores" },
+];
+---
+
+<ol aria-label="How data moves through a Zelos game">
+  {steps.map((s) => <li><span class="when">{s.when}</span><strong>{s.store}</strong><span>{s.what}</span></li>)}
+</ol>
+
+<style>
+  ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 30px; }
+  li { position: relative; display: grid; align-content: start; gap: 2px; padding: 14px 16px; background: var(--bg); border: 1px solid var(--rule); font-size: 15px; }
+  .when { color: var(--muted); }
+  strong { font-size: 18px; }
+  li:nth-child(2) { border-color: var(--accent); }
+  li + li::before { content: "↓"; position: absolute; top: -28px; left: 16px; color: var(--accent); }
+  @media (min-width: 720px) {
+    ol { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    li + li::before { content: "→"; top: 50%; left: -21px; translate: 0 -50%; }
+  }
+</style>

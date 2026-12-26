@@ -1,0 +1,58 @@
+---
+import "@fontsource-variable/jetbrains-mono/index.css";
+import "../styles/global.css";
+import ToriiField from "../components/ToriiField.astro";
+import { site } from "../data/site";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+const { title, description = site.description } = Astro.props;
+const fullTitle = title ? `${title} · ${site.name}` : site.name;
+const path = Astro.url.pathname;
+const url = new URL(path, Astro.site);
+const nav = [
+  { label: "me", href: "/", here: path === "/" },
+  { label: "projects", href: "/projects/", here: path.startsWith("/projects") },
+  { label: "work", href: "/work/", here: path.startsWith("/work") },
+  { label: "resume", href: site.resume, here: false },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#0a0a0a" />
+    <link rel="canonical" href={url} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={new URL("/social.png", Astro.site)} />
+    <meta property="og:image:alt" content="Vinayak Joshi, over a torii gate drawn in fine lines" />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <ToriiField />
+    <header>
+      <nav aria-label="Main">
+        {nav.map((n) => <a href={n.href} aria-current={n.here ? "page" : undefined}>{n.label}</a>)}
+      </nav>
+    </header>
+    <main id="main"><slot /></main>
+    <footer>
+      <h2 class="label">contact</h2>
+      <p class="links">
+        <a href={`mailto:${site.email}`}>{site.email}</a>
+        {site.links.map((l) => <a href={l.url}>{l.label.toLowerCase()}</a>)}
+      </p>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,40 @@
+---
+import { getCollection } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import { alsoBuilt } from "../../data/site";
+
+const projects = (await getCollection("projects")).sort((a, b) => a.data.order - b.data.order);
+---
+
+<Base title="Projects">
+  <h1>projects</h1>
+  <p class="sub">Things I’ve built, and how they work.</p>
+
+  <section>
+    <h2 class="label">selected</h2>
+    {projects.map(({ id, data }) => (
+      <article>
+        <h3><a href={`/projects/${id}/`}>{data.title}</a></h3>
+        <p>{data.summary}</p>
+        <p class="stack">{data.stack.join(" · ")}</p>
+        <p class="links">
+          <a class="main" href={`/projects/${id}/`} aria-label={`Read more about ${data.title}`}>read more →</a>
+          {data.links.map((l) => <a href={l.url} aria-label={`${data.title}: ${l.label}`}>{l.label.toLowerCase()} ↗</a>)}
+        </p>
+      </article>
+    ))}
+  </section>
+
+  <section>
+    <h2 class="label">more</h2>
+    <div class="small">
+      {alsoBuilt.map((p) => (
+        <article>
+          <h3><a href={p.url}>{p.name}</a></h3>
+          <p>{p.text}</p>
+          <p class="stack">{p.stack.split(", ").join(" · ")}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+</Base>

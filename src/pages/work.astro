@@ -1,0 +1,58 @@
+---
+import Base from "../layouts/Base.astro";
+import { certifications, education, experience, skills } from "../data/site";
+---
+
+<Base title="Work">
+  <h1>work</h1>
+  <p class="sub">Where I’ve worked and what I’ve studied.</p>
+
+  <section>
+    <h2 class="label">experience</h2>
+    {experience.map((job) => (
+      <article>
+        <h3>{job.org}</h3>
+        <p class="stack">{job.role} · {job.dates}</p>
+        <ul>{job.points.map((p) => <li>{p}</li>)}</ul>
+      </article>
+    ))}
+  </section>
+
+  <section>
+    <h2 class="label">education</h2>
+    {education.map((e) => (
+      <article>
+        <h3>{e.org}</h3>
+        <p class="stack">{e.detail} · {e.dates}</p>
+      </article>
+    ))}
+  </section>
+
+  <section>
+    <h2 class="label">certifications</h2>
+    {certifications.map((c) => (
+      <article>
+        <h3>{c.name}</h3>
+        <p class="stack">{c.org} · {c.dates}</p>
+      </article>
+    ))}
+  </section>
+
+  <section>
+    <h2 class="label">skills</h2>
+    <dl>
+      {skills.map((s) => <div><dt>{s.group}</dt><dd>{s.items}</dd></div>)}
+    </dl>
+  </section>
+</Base>
+
+<style>
+  article + article { margin-top: 30px; }
+  ul { margin: 12px 0 0; padding-left: 1.300em; }
+  li { margin-bottom: 6px; }
+  li::marker { color: var(--accent); content: "- "; }
+  dl { margin: 0; display: grid; gap: 16px; }
+  dt { color: var(--muted); }
+  dd { margin: 0; }
+  @media (min-width: 640px) { dl div { display: grid; grid-template-columns: 11rem 1fr; gap: 24px; } }
+</style>
