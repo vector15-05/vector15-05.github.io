@@ -1,6 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
-import { certifications, education, experience, skills } from "../data/site";
+import { certifications, education, experience } from "../data/site";
 ---
 
 <Base title="Work">
@@ -37,13 +37,6 @@ import { certifications, education, experience, skills } from "../data/site";
       </article>
     ))}
   </section>
-
-  <section>
-    <h2 class="label">skills</h2>
-    <dl>
-      {skills.map((s) => <div><dt>{s.group}</dt><dd>{s.items}</dd></div>)}
-    </dl>
-  </section>
 </Base>
 
 <style>
@@ -51,8 +44,4 @@ import { certifications, education, experience, skills } from "../data/site";
   ul { margin: 12px 0 0; padding-left: 1.300em; }
   li { margin-bottom: 6px; }
   li::marker { color: var(--accent); content: "- "; }
-  dl { margin: 0; display: grid; gap: 16px; }
-  dt { color: var(--muted); }
-  dd { margin: 0; }
-  @media (min-width: 640px) { dl div { display: grid; grid-template-columns: 11rem 1fr; gap: 24px; } }
 </style>

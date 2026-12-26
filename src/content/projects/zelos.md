@@ -18,11 +18,11 @@ When a host opens a room, its questions are copied from Postgres into Redis. Fro
 
 ## The hard parts
 
-**Enforcing the deadline.** The server starts a timer with each question and rejects answers that arrive after it runs out. Then it sends the leaderboard to the whole room.
+**Enforcing the deadline.** The server starts a timer with each question and rejects answers that arrive after it runs out. It also works out the speed bonus from its own clock, so a player’s device can’t claim a faster time. When time runs out, it sends the leaderboard to the whole room.
 
-**Scoring many players at once.** Scores live in a Redis sorted set. Adding points is a single atomic operation, so two answers arriving together can't overwrite each other, and the leaderboard is always in order.
+**Scoring many players at once.** Scores live in a Redis sorted set. Adding points is a single atomic operation, so two answers arriving together can't overwrite each other, and the leaderboard is always in order. Each player’s first answer to a question is the only one that counts.
 
-**Dropped connections.** A player who reconnects is checked against the room's player list, then sent the time left on the question.
+**Dropped connections.** A player who reconnects is checked against the room's player list, then sent the current question and the time left.
 
 Messages are checked with Zod before the game logic sees them, and only the host's connection can start, advance or end a game.
 
@@ -30,4 +30,4 @@ Messages are checked with Zod before the game logic sees them, and only the host
 
 - It's a backend only. The player and host screens aren't built yet.
 - Timers and connections live in one server's memory, so a room can't be shared between servers.
-- The speed bonus uses the answer time reported by the player's device. The server enforces only the deadline.
+- Players are identified only by name, so someone with the room PIN could join under another player's name.
