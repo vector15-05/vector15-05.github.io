@@ -5,11 +5,11 @@ export const site = {
   name: "Vinayak Joshi",
   tagline: "Accelerationist · VIT Vellore, India",
   about: [
-    "I build stuff, everything from AI systems, ml models to backend services and financial applications. I’m studying computer science at VIT Vellore, specialising in data science.",
+    "I build stuff, everything from AI systems and ML models to backend services and financial applications. I’m studying computer science at VIT Vellore, specialising in data science.",
     "Most of my projects are agents and pipelines, and I care about being able to check what they produce. PaperSpeedrun turns arXiv papers into short videos. Shirabe researches stocks, with every calculation done in code instead of by the model.",
-    "I’ve built retrieval systems as an intern at Voxomos Systems, and I've developed trading signals as a research consultant with WorldQuant BRAIN.",
-    "Other than tech, I'm also a big finance nerd and a voracious reader, mainly reading manhwa and fiction. I also love learning languages, studying math and watch a ton of anime, especially seinen series.",
-    "I'm personally of the belief that tech possesses the potential to solve most of the world’s problems, and accelerate humanity forward, and I wanna be a part of that.",
+    "I’ve built retrieval systems as an intern at Voxomos Systems, and I’ve developed trading signals as a research consultant with WorldQuant BRAIN.",
+    "Other than tech, I’m also a big finance nerd and a voracious reader, mainly reading manhwa and fiction. I also love learning languages, studying math, and watching a ton of anime, especially seinen series.",
+    "I’m personally of the belief that tech possesses the potential to solve most of the world’s problems and accelerate humanity forward, and I wanna be a part of that.",
   ],
   description:
     "Vinayak Joshi builds AI systems and backends: an arXiv-to-video pipeline, a stock research agent, a real-time quiz engine and more.",
@@ -32,7 +32,7 @@ export const alsoBuilt = [
   {
     name: "Radiation DNA-damage classifier",
     url: "https://github.com/vector15-05/nasa-bps-radiation",
-    text: "ResNet-18 that separates heavy-ion from X-ray damage in NASA cell images. 88.3% validation accuracy (0.85 F1) on 188 nuclei from plates kept out of training.",
+    text: "ResNet-18 that separates heavy-ion from X-ray damage in NASA cell images. 88.3% validation accuracy (0.85 F1) on 188 nuclei from three plates kept out of training.",
     stack: "PyTorch, scikit-learn, Grad-CAM",
   },
   {
