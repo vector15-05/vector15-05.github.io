@@ -1,5 +1,5 @@
 ---
-order: 4
+order: 5
 title: Manteis
 short: a 7B model fine-tuned on fantasy novels
 summary: A 7B language model adapted to the style of the Percy Jackson books, small enough to run on a laptop GPU.

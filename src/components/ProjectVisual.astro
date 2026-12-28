@@ -3,9 +3,10 @@ import { Image } from "astro:assets";
 import AsciiPlayer from "./AsciiPlayer.astro";
 import DemoVideo from "./DemoVideo.astro";
 import ZelosFlow from "./ZelosFlow.astro";
+import makoto from "../assets/makoto-app.png";
 import tui from "../assets/shirabe-tui.png";
 const { id } = Astro.props as { id: string };
-const has = ["paperspeedrun", "shirabe", "zelos", "hibiki"].includes(id);
+const has = ["paperspeedrun", "makoto", "shirabe", "zelos", "hibiki"].includes(id);
 ---
 
 {has && (
@@ -14,6 +15,12 @@ const has = ["paperspeedrun", "shirabe", "zelos", "hibiki"].includes(id);
       <Fragment>
         <div class="phone"><DemoVideo /></div>
         <figcaption>Generated from <a href="https://arxiv.org/abs/1706.03762">Attention Is All You Need</a>, Vaswani et al., 2017</figcaption>
+      </Fragment>
+    )}
+    {id === "makoto" && (
+      <Fragment>
+        <Image src={makoto} alt="Makoto’s terminal app showing a finished fastText run marked reproduced: three seeds averaging 92.25% against a target of 92.5%, with a log of each step" widths={[480, 800, 1200, 1726]} sizes="(max-width: 780px) 92vw, 720px" loading="eager" />
+        <figcaption>Two real runs on <a href="https://arxiv.org/abs/1607.01759">Bag of Tricks for Efficient Text Classification</a>, Joulin et al., 2016</figcaption>
       </Fragment>
     )}
     {id === "shirabe" && (

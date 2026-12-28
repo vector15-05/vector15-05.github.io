@@ -1,5 +1,5 @@
 ---
-order: 2
+order: 3
 title: Shirabe
 short: a stock research agent for the terminal
 summary: A terminal research agent for Indian and US stocks. The calculations happen in code, never in the model.

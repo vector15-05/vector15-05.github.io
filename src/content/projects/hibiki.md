@@ -1,5 +1,5 @@
 ---
-order: 5
+order: 6
 title: Hibiki
 short: a video player that draws in text
 summary: A video player that draws every frame as text, right in the terminal, with sound.

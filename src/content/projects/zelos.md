@@ -1,5 +1,5 @@
 ---
-order: 3
+order: 4
 title: Zelos
 short: a real-time backend for multiplayer quizzes
 summary: A backend for live multiplayer quizzes, where the server runs the clock and Redis keeps score.
