@@ -6,7 +6,7 @@ export const site = {
   tagline: "Accelerationist · VIT Vellore, India",
   about: [
     "I build stuff, everything from AI systems and ML models to backend services and financial applications. I’m studying computer science at VIT Vellore, specialising in data science.",
-    "Most of my projects are agents and pipelines, and I care about being able to check what they produce. PaperSpeedrun turns arXiv papers into short videos. Shirabe researches stocks, with every calculation done in code instead of by the model.",
+    "Most of my projects are agents and pipelines, and I care about being able to check what they produce. PaperSpeedrun turns arXiv papers into short videos. Makoto takes a claim from an ML paper and runs an experiment to see if it holds up. Shirabe researches stocks, with every calculation done in code instead of by the model.",
     "I’ve built retrieval systems as an intern at Voxomos Systems, and I’ve developed trading signals as a research consultant with WorldQuant BRAIN.",
     "Other than tech, I’m also a big finance nerd and a voracious reader, mainly reading manhwa and fiction. I also love learning languages, studying math, and watching a ton of anime, especially seinen series.",
     "I’m personally of the belief that tech possesses the potential to solve most of the world’s problems and accelerate humanity forward, and I wanna be a part of that.",
